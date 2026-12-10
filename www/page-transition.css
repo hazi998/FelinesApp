@@ -1,8 +1,0 @@
-/* ExRate tarzı sayfa geçişleri */
-.view{display:block!important;opacity:1;transform:none;filter:none;transition:opacity .35s ease,transform .45s cubic-bezier(.22,.8,.24,1),filter .35s ease}
-.view.hidden{display:block!important;opacity:0;pointer-events:none;position:absolute;inset:0;transform:translateY(18px) scale(.985);filter:blur(6px)}
-.view.entering{animation:pageEnter .55s cubic-bezier(.22,.8,.24,1) both}
-@keyframes pageEnter{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-.card{animation:cardEnter .6s cubic-bezier(.22,.8,.24,1) both}
-.card:nth-child(2){animation-delay:.07s}.card:nth-child(3){animation-delay:.14s}.card:nth-child(4){animation-delay:.21s}
-@keyframes cardEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
