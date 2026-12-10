@@ -1,1 +1,0 @@
-{"name":"felines-webview","private":true,"scripts":{"android":"npx cap sync android","build:android":"npx cap sync android"},"dependencies":{"@capacitor/android":"latest","@capacitor/cli":"latest","@capacitor/core":"latest"}}
