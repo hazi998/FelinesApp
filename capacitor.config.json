@@ -1,0 +1,6 @@
+{
+  "appId": "com.felines.app",
+  "appName": "Felines",
+  "webDir": "app",
+  "server": { "androidScheme": "https" }
+}

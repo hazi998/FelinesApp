@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr" data-t="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Felines — CryptoMath şifre çözücü</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="app/icon-180.png">
+<meta name="theme-color" content="#0d9488">
+<link rel="stylesheet" href="app/style.css">
+<style>
+html[data-os=pc] [data-for=android],html[data-os=pc] [data-for=ios],
+html[data-os=android] [data-for=pc],html[data-os=android] [data-for=ios],
+html[data-os=ios] [data-for=pc],html[data-os=ios] [data-for=android]{display:none!important}
+a{color:inherit;text-decoration:none}
+h1{font-size:clamp(42px,9vw,84px);line-height:1.02;letter-spacing:-.04em;font-weight:700}
+.hero{text-align:center;padding:26px 0 10px}
+.hero .lead{max-width:46ch;margin:20px auto 28px;font-size:clamp(17px,2.4vw,21px)}
+.hero .row{justify-content:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:54px}
+.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;color:#fff;font-weight:700;background:linear-gradient(180deg,var(--acc-hi),var(--acc-lo))}
+.card p{color:var(--mute);font-size:15.5px}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;display:grid;gap:12px;margin-top:6px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:16px}
+ol.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;background:linear-gradient(180deg,var(--acc-hi),var(--acc-lo))}
+.list{columns:2;column-gap:24px;padding-left:18px;color:var(--mute);font-size:16px}
+.list li{margin:4px 0}
+footer{position:relative;z-index:1;text-align:center;color:var(--soft);font-size:13px;padding:10px 20px 40px}
+a.tab{text-decoration:none}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.list{columns:1}}
+</style>
+<script>
+(function(){var ua=navigator.userAgent;document.documentElement.dataset.os=/iPhone|iPad|iPod/i.test(ua)?'ios':/Android/i.test(ua)?'android':'pc';
+try{if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.t='dark'}catch(e){}})();
+</script>
+</head>
+<body>
+<div class="blobs"><i></i><i></i><i></i></div>
+<div class="veil"></div>
+
+<header>
+<nav class="glass" id="nav" aria-label="Ana gezinme">
+<span class="ind" id="ind"></span>
+<a class="brand" href="#home"><img src="icon.svg" alt=""><span>Felines</span></a>
+<a class="tab on" href="#home" data-p="home">Ana sayfa</a>
+<a class="tab" href="#setup" data-p="setup">Kurulum</a>
+<a class="tab" href="#about" data-p="about">Hakkında</a>
+</nav>
+</header>
+
+<main>
+<section class="page on" id="home">
+<div class="hero">
+<h1>Şifreleri,<br>tek bakışta çöz.</h1>
+<p class="lead">CryptoMath için hazırlanan Felines: yöntemi seç, şifreli yazının fotoğrafını çek, çözümü hemen gör.</p>
+<div class="row">
+<a class="btn main" data-for="ios" href="app/">Uygulamayı aç</a>
+<a class="btn main" data-for="android" href="https://github.com/hazi998/FelinesApp/releases/latest/download/Felines.apk">APK indir</a>
+<a class="btn main" data-for="pc" href="app/">Tarayıcıda aç</a>
+<a class="btn" href="#setup">Nasıl kurulur?</a>
+</div>
+</div>
+<div class="grid">
+<div class="card glass"><div class="ic">◉</div><h3>Fotoğraftan oku</h3><p>Kamerayla çek, yazı otomatik okunsun. Yanlış okunanı elle düzeltebilirsin.</p></div>
+<div class="card glass"><div class="ic">⌘</div><h3>10 şifre yöntemi</h3><p>Sezar, Doğrusal, Vigenère, Scytale, Kolon değiştirme, Pig-Pen, Binary ve daha fazlası. Anahtarı bilmiyorsan otomatik dener.</p></div>
+<div class="card glass"><div class="ic">▤</div><h3>Eski telefonlara uygun</h3><p>Düşük çözünürlük modu ağır efektleri kapatır, telefon kasmaz.</p></div>
+</div>
+</section>
+
+<section class="page" id="setup">
+<h2>Kurulum</h2>
+<p class="lead">Telefonuna göre birini seç.</p>
+<div class="card glass" data-for="ios">
+<h3>iPhone</h3>
+<ol class="steps">
+<li><span>Bu sayfayı <b>Safari</b>'de aç. Başka tarayıcıda "Ana Ekrana Ekle" çıkmayabilir.</span></li>
+<li><span>Alttaki <b>Paylaş</b> düğmesine dokun (yukarı oklu kare).</span></li>
+<li><span>Listeyi kaydırıp <b>Ana Ekrana Ekle</b>'yi seç.</span></li>
+<li><span><b>Ekle</b>'ye bas. Felines simgesi ana ekranına gelir ve uygulama gibi açılır.</span></li>
+</ol>
+</div>
+<div class="card glass" data-for="android">
+<h3>Android</h3>
+<ol class="steps">
+<li><span><b>APK indir</b> düğmesine bas ve dosyayı indir.</span></li>
+<li><span>İndirilen dosyaya dokun. İstenirse tarayıcın için <b>bilinmeyen kaynaklardan yükleme</b> iznini ver.</span></li>
+<li><span><b>Yükle</b>'ye bas. Kurulumdan sonra uygulama menüde görünür.</span></li>
+</ol>
+<div class="row" style="margin-top:16px"><a class="btn main" href="https://github.com/hazi998/FelinesApp/releases/latest/download/Felines.apk">APK indir</a></div>
+</div>
+<div class="card glass" data-for="pc">
+<h3>Bilgisayar</h3>
+<p>Kuruluma gerek yok, tarayıcıdan aç ve kullan. Telefonda kurmak için bu sayfayı telefonundan aç.</p>
+<div class="row" style="margin-top:16px"><a class="btn main" href="app/">Tarayıcıda aç</a></div>
+</div>
+</section>
+
+<section class="page" id="about">
+<h2>Hakkında</h2>
+<p class="lead">Felines takımının CryptoMath yardımcısı.</p>
+<div class="card glass">
+<h3>Desteklenen yöntemler</h3>
+<ul class="list">
+<li>Sezar</li><li>Doğrusal (afin)</li><li>Vigenère</li><li>Scytale</li><li>Kolon değiştirme</li>
+<li>Pig-Pen</li><li>Binary</li><li>Frekans analizi</li><li>Atbash (ek)</li><li>Mors (ek)</li><li>Polybius (ek)</li>
+</ul>
+</div>
+<div class="card glass">
+<h3>Bilmen gerekenler</h3>
+<p>Fotoğraftaki yazı telefonda okunur, hiçbir yere gönderilmez. İlk okumada okuma motoru indirilir, bu yüzden internet gerekir. Okunan yazıyı çözmeden önce kontrol et: kötü ışık ve bulanık fotoğraf harfleri karıştırabilir.</p>
+</div>
+</section>
+</main>
+
+<footer>© 2026 Felines</footer>
+
+<script>
+(function(){
+var pages=['home','setup','about'],cur=null,tm,$=function(i){return document.getElementById(i)};
+function moveInd(){var a=document.querySelector('.tab.on'),i=$('ind');if(a&&a.offsetWidth){i.style.width=a.offsetWidth+'px';i.style.transform='translateX('+a.offsetLeft+'px)'}}
+function route(){
+  var h=location.hash.slice(1);if(pages.indexOf(h)<0)h='home';if(h===cur)return;
+  clearTimeout(tm);var old=cur?$(cur):null;cur=h;
+  document.querySelectorAll('.tab').forEach(function(a){a.classList.toggle('on',a.dataset.p===h)});moveInd();
+  var go=function(){pages.forEach(function(p){$(p).classList.remove('on','out')});$(h).classList.add('on');scrollTo(0,0)};
+  if(old){old.classList.add('out');tm=setTimeout(go,200)}else go();
+}
+addEventListener('hashchange',route);addEventListener('resize',moveInd);route();
+(document.fonts&&document.fonts.ready||Promise.resolve()).then(moveInd);setTimeout(moveInd,60);
+})();
+</script>
+</body>
+</html>
