@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr" data-t="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Felines</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#0d9488">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Felines">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="style.css">
+<script>
+try{var s=JSON.parse(localStorage.getItem('fl.lite'));if(s)document.documentElement.dataset.lite='1';
+var t=JSON.parse(localStorage.getItem('fl.theme'))||'auto';
+if(t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.t='dark';}catch(e){}
+</script>
+</head>
+<body>
+<div class="blobs"><i></i><i></i><i></i></div>
+<canvas id="bg"></canvas>
+<div class="veil"></div>
+
+<header>
+<nav class="glass" id="nav" aria-label="Ana gezinme">
+<span class="ind" id="ind"></span>
+<span class="brand"><img src="icon.svg" alt=""><span>Felines</span></span>
+<button class="tab on" data-p="solve">Çöz</button>
+<button class="tab" data-p="tools">Araçlar</button>
+<button class="tab" data-p="settings">Ayarlar</button>
+</nav>
+</header>
+
+<main>
+
+<section class="page on" id="solve">
+<h2>Şifre çözücü</h2>
+<p class="lead">Şifreyi seç, metni yaz ya da fotoğrafını çek, çöz.</p>
+
+<div class="card glass" id="liteHint" hidden>
+<div class="hint"><span>Telefonun kasıyorsa <b>Ayarlar → Düşük çözünürlük modu</b>nu aç.</span>
+<button class="btn" id="liteHintX">Tamam</button></div>
+</div>
+
+<div class="card glass">
+<span class="lbl">1 · Şifre yöntemi</span>
+<div class="chips" id="chips"></div>
+</div>
+
+<div class="card glass">
+<div class="row" style="justify-content:space-between;margin-bottom:12px">
+<span class="lbl" style="margin:0">2 · Metin</span>
+<div class="seg" id="modeSeg"><button class="on" data-m="dec">Çöz</button><button data-m="enc">Şifrele</button></div>
+</div>
+<div id="padWrap" hidden>
+<span class="lbl">Sembollere dokun</span>
+<div class="pad" id="pad"></div>
+</div>
+<textarea id="inp" placeholder="Şifreli metni buraya yaz ya da fotoğraftan oku…" autocapitalize="characters" autocomplete="off" spellcheck="false"></textarea>
+<div class="row" style="margin-top:12px">
+<button class="btn" id="camBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Fotoğraf çek</button>
+<button class="btn" id="galBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>Galeri</button>
+<button class="btn" id="clrBtn">Temizle</button>
+</div>
+<div class="bar" id="ocrBar"><i></i></div>
+<div class="status" id="ocrSt"></div>
+<input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+<input type="file" id="galIn" accept="image/*" hidden>
+</div>
+
+<div class="card glass" id="keyCard">
+<span class="lbl">3 · Anahtar</span>
+<div class="fields" id="fields"></div>
+<p class="note" id="keyNote"></p>
+</div>
+
+<div class="card glass">
+<div class="row">
+<button class="btn main" id="goBtn">Çöz</button>
+<button class="btn" id="autoBtn">Anahtarı bilmiyorum, dene</button>
+</div>
+<div class="status" id="st"></div>
+<div class="res" style="margin-top:12px">
+<small id="resLbl">SONUÇ</small>
+<output id="out" aria-live="polite">—</output>
+<div class="glyphs" id="glyphs"></div>
+<button class="btn" id="copyBtn">Kopyala</button>
+</div>
+<div class="cands" id="cands"></div>
+</div>
+</section>
+
+<section class="page" id="tools">
+<h2>Araçlar</h2>
+<p class="lead">Frekans analizi ve harf eşleme.</p>
+
+<div class="card glass">
+<span class="lbl">Şifreli metin</span>
+<textarea id="frIn" placeholder="Analiz edilecek metin…" autocomplete="off" spellcheck="false"></textarea>
+<div class="row" style="margin-top:12px"><button class="btn" id="frGet">Çöz sayfasındaki metni al</button></div>
+</div>
+
+<div class="card glass">
+<h3>Harf sıklığı</h3>
+<p class="note" style="margin:-4px 0 10px">Çubuk: metindeki oran. Çizgi: dilde beklenen oran.</p>
+<div id="frList"></div>
+<p class="note" id="frTip"></p>
+</div>
+
+<div class="card glass">
+<h3>Harf eşleme</h3>
+<p class="note" style="margin:-4px 0 12px">Her şifre harfinin altına olduğunu düşündüğün harfi yaz. Çözüm anında güncellenir.</p>
+<div class="map" id="map"></div>
+<div class="res" style="margin-top:14px"><small>ÖNİZLEME</small><output id="mapOut" style="font-size:17px">—</output></div>
+</div>
+</section>
+
+<section class="page" id="settings">
+<h2>Ayarlar</h2>
+<p class="lead">Uygulamayı telefonuna göre ayarla.</p>
+<div class="card glass">
+<div class="set"><div><h4>Düşük çözünürlük modu</h4><p>Bulanıklık, hareketli arka plan ve animasyonları kapatır; fotoğrafları küçültüp okur. Telefon kasıyorsa aç.</p></div><button class="sw" id="swLite" role="switch" aria-checked="false" aria-label="Düşük çözünürlük modu"></button></div>
+<div class="set"><div><h4>Tema</h4></div><div class="seg" id="segTheme"><button data-v="light">Açık</button><button data-v="dark">Koyu</button><button data-v="auto">Otomatik</button></div></div>
+<div class="set"><div><h4>Alfabe</h4><p>Türkçe 29 harf, İngilizce 26 harf.</p></div><div class="seg" id="segLang"><button data-v="tr">TR</button><button data-v="en">EN</button></div></div>
+<div class="set"><div><h4>Fotoğraf okuma dili</h4></div><select id="selOcr" style="width:auto"><option value="tur+eng">Türkçe + İngilizce</option><option value="eng">İngilizce</option><option value="tur">Türkçe</option></select></div>
+</div>
+<div class="card glass"><p class="note" style="margin:0">Felines · CryptoMath yardımcısı. Fotoğraf okuma ilk kullanımda internet ister, sonra telefonda kalır. Okunan metni çözmeden önce kontrol et.</p></div>
+</section>
+
+</main>
+
+<script src="ciphers.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
