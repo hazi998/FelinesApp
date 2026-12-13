@@ -73,7 +73,7 @@ jobs:
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$BT/zipalign" -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
           "$BT/apksigner" sign --ks "$RUNNER_TEMP/felines.jks" --ks-pass "pass:$KS_PASS" \
-            --ks-key-alias "$KEY_ALIAS" --key-pass "pass:$KEY_PASS" \
+            --ks-key-alias "$KEY_ALIAS" --key-pass "pass:$KS_PASS" \
             --out "$GITHUB_WORKSPACE/Felines.apk" "$RUNNER_TEMP/aligned.apk"
 
       - name: APK derle (anahtarsız, debug imzalı)
